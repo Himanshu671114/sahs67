@@ -85,6 +85,7 @@ export default function App() {
     const localSaved = getLocalProfile();
 
     if (!localSaved) {
+      clearLocalProfile();
       setProfile(null);
       setHydrated(true);
       return;
@@ -93,29 +94,29 @@ export default function App() {
     try {
       const creds = getStoredCredentials();
 
-      if (creds) {
-        const verified = await getVerifiedProfile(
-          creds.userId,
-          creds.secretToken
-        );
-        if (verified) {
-          saveLocalProfile({
-            id: verified.id,
-            username: verified.username,
-            avatarId: verified.avatarId,
-          });
-          setProfile(verified);
-          return;
-        }
+      if (!creds || (localSaved.id && creds.userId !== localSaved.id)) {
+        clearLocalProfile();
+        setProfile(null);
+        return;
       }
 
-      // If local profile existed from before credentials were issued (or DB reset),
-      // seamlessly register a fresh verified UUID & secret using their saved name & avatar
-      const registered = await registerAnonymousProfile({
-        username: localSaved.username,
-        avatarId: localSaved.avatarId,
+      const verified = await getVerifiedProfile(
+        creds.userId,
+        creds.secretToken
+      );
+
+      if (!verified) {
+        clearLocalProfile();
+        setProfile(null);
+        return;
+      }
+
+      saveLocalProfile({
+        id: verified.id,
+        username: verified.username,
+        avatarId: verified.avatarId,
       });
-      setProfile(registered);
+      setProfile(verified);
     } catch (err) {
       setBootstrapError(
         err instanceof Error
@@ -142,6 +143,13 @@ export default function App() {
     }
   }, [profile?.id]);
 
+  const handleSessionInvalidated = useCallback(() => {
+    clearLocalProfile();
+    setProfile(null);
+    setActiveView('chat');
+    setDirectoryOpen(false);
+  }, []);
+
   const {
     members,
     messages,
@@ -157,7 +165,7 @@ export default function App() {
     notifyTyping,
     stopTyping,
     reloadWorkspace,
-  } = useRealtimeChat(profile, handleChatErrorToast);
+  } = useRealtimeChat(profile, handleChatErrorToast, handleSessionInvalidated);
 
   const onlineCount = useMemo(
     () => members.filter((m) => m.status === 'online').length,

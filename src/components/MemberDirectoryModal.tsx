@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Hash, Search, X, Users } from 'lucide-react';
-import { SAHS_CHANNEL_NAME } from '../constants/channel';
+import { Search, X, Users } from 'lucide-react';
+import { SAHS_CHANNEL_NAME, SAHS_GROUP_AVATAR_URL } from '../constants/channel';
 import { Member } from '../types/chat';
 import { AvatarIcon } from './AvatarIcon';
 
@@ -116,8 +116,12 @@ export const MemberDirectoryModal: React.FC<MemberDirectoryModalProps> = ({
       >
         <div className="px-5 py-4 bg-[#1E1F22] border-b border-white/[0.06] flex items-start justify-between gap-4">
           <div className="flex items-start gap-3 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5865F2] text-white">
-              <Hash className="h-5 w-5" />
+            <div className="h-10 w-10 shrink-0 rounded-xl overflow-hidden bg-[#2B2D31] ring-1 ring-white/10">
+              <img
+                src={SAHS_GROUP_AVATAR_URL}
+                alt={SAHS_CHANNEL_NAME}
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="min-w-0">
               <h2

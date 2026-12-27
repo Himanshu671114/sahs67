@@ -58,7 +58,8 @@ const LAST_SEEN_HEARTBEAT_MS = 60_000;
 
 export function useRealtimeChat(
   currentUser: UserProfile | null,
-  onToastError: (title: string, description?: string) => void
+  onToastError: (title: string, description?: string) => void,
+  onSessionInvalidated?: () => void
 ): UseRealtimeChatResult {
   const [room, setRoom] = useState<RoomInfo | null>(null);
   const [rawMembers, setRawMembers] = useState<RawRegisteredMember[]>([]);
@@ -142,11 +143,18 @@ export function useRealtimeChat(
         err instanceof Error
           ? err.message
           : 'Failed to load SAHS 6-7 workspace from Supabase.';
+      if (
+        message.includes('Invalid profile credentials') ||
+        message.includes('Missing local profile credentials')
+      ) {
+        onSessionInvalidated?.();
+        return;
+      }
       setError(message);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [onSessionInvalidated]);
 
   useEffect(() => {
     if (!currentUser) {
@@ -426,6 +434,13 @@ export function useRealtimeChat(
         },
         (payload) => {
           if (isUnmounted) return;
+          if (payload.eventType === 'DELETE') {
+            const deletedId = (payload.old as { id?: string })?.id;
+            if (deletedId && deletedId === userId) {
+              onSessionInvalidated?.();
+            }
+            return;
+          }
           const updatedProfile = payload.new as {
             id?: string;
             username?: string;
@@ -586,7 +601,7 @@ export function useRealtimeChat(
       void supabase.removeChannel(channel);
       channelRef.current = null;
     };
-  }, [room?.id, currentUser?.id, buildReplyLookup, stopTyping]);
+  }, [room?.id, currentUser?.id, buildReplyLookup, stopTyping, onSessionInvalidated]);
 
   const members = useMemo(() => {
     if (!currentUser) return [];

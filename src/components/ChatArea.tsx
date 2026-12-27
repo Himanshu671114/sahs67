@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Hash,
   Menu,
   Users,
   Search,
@@ -17,7 +16,11 @@ import {
   Check,
   Database,
 } from 'lucide-react';
-import { SAHS_CHANNEL_DESCRIPTION, SAHS_CHANNEL_NAME } from '../constants/channel';
+import {
+  SAHS_CHANNEL_DESCRIPTION,
+  SAHS_CHANNEL_NAME,
+  SAHS_GROUP_AVATAR_URL,
+} from '../constants/channel';
 import { isSchemaMissingError, SAHS_SETUP_SQL } from '../data/setupSql';
 import { RealtimeConnectionState } from '../hooks/useRealtimeChat';
 import {
@@ -195,9 +198,13 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
             type="button"
             onClick={onOpenDirectory}
             title="Click to view all SAHS 6-7 members"
-            className="group flex items-center gap-2 rounded-lg px-2 py-1.5 -ml-1 hover:bg-[#383A40] active:bg-[#404249] transition-colors min-w-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865F2]"
+            className="group flex items-center gap-2.5 rounded-lg px-2 py-1.5 -ml-1 hover:bg-[#383A40] active:bg-[#404249] transition-colors min-w-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865F2]"
           >
-            <Hash className="h-5 w-5 text-[#80848E] group-hover:text-[#DBDEE1] shrink-0 transition-colors" />
+            <img
+              src={SAHS_GROUP_AVATAR_URL}
+              alt={`${SAHS_CHANNEL_NAME} group picture`}
+              className="h-7 w-7 rounded-lg object-cover shrink-0 ring-1 ring-white/10"
+            />
             <span className="font-display font-bold text-base text-[#F2F3F5] whitespace-nowrap">
               {SAHS_CHANNEL_NAME}
             </span>
@@ -429,8 +436,12 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
           {/* Channel Opening Welcome */}
           {!normalizedQuery && !loading && (
             <div className="pt-4 pb-6 mb-4 border-b border-white/[0.06]">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#383A40] text-[#F2F3F5] mb-3">
-                <Hash className="h-7 w-7" />
+              <div className="h-14 w-14 rounded-2xl overflow-hidden bg-[#383A40] ring-1 ring-white/10 mb-3 shadow-md">
+                <img
+                  src={SAHS_GROUP_AVATAR_URL}
+                  alt={`${SAHS_CHANNEL_NAME} group picture`}
+                  className="h-full w-full object-cover"
+                />
               </div>
               <h1 className="text-2xl font-bold text-[#F2F3F5]">
                 Welcome to #{SAHS_CHANNEL_NAME}

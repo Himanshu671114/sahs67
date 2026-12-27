@@ -6,7 +6,8 @@ import {
   saveStoredCredentials,
 } from './anonymousIdentityService';
 
-const PROFILE_STORAGE_KEY = 'sahs67_user_profile_v1';
+const PROFILE_STORAGE_KEY = 'sahs67_user_profile_v2';
+const LEGACY_PROFILE_STORAGE_KEY = 'sahs67_user_profile_v1';
 
 export const USERNAME_MIN_LENGTH = 2;
 export const USERNAME_MAX_LENGTH = 24;
@@ -67,6 +68,7 @@ export function isValidAvatarId(value: unknown): value is AvatarId {
 
 export function getLocalProfile(): LocalSavedProfile | null {
   try {
+    window.localStorage.removeItem(LEGACY_PROFILE_STORAGE_KEY);
     const raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<LocalSavedProfile>;
@@ -102,10 +104,12 @@ export function saveLocalProfile(profile: {
     avatarId: profile.avatarId,
     updatedAt: new Date().toISOString(),
   };
+  window.localStorage.removeItem(LEGACY_PROFILE_STORAGE_KEY);
   window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(payload));
 }
 
 export function clearLocalProfile(): void {
+  window.localStorage.removeItem(LEGACY_PROFILE_STORAGE_KEY);
   window.localStorage.removeItem(PROFILE_STORAGE_KEY);
   clearStoredCredentials();
 }

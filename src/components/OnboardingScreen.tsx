@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  Hash,
   AlertCircle,
   Copy,
   Check,
   Database,
 } from 'lucide-react';
-import { SAHS_CHANNEL_NAME } from '../constants/channel';
+import { SAHS_CHANNEL_NAME, SAHS_GROUP_AVATAR_URL } from '../constants/channel';
 import { getAvatarMeta, PREDEFINED_AVATARS } from '../data/avatars';
 import { isSchemaMissingError, SAHS_SETUP_SQL } from '../data/setupSql';
 import {
@@ -90,8 +89,12 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           >
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#5865F2] text-white shadow-sm">
-                  <Hash className="h-5 w-5 stroke-[2.5]" />
+                <div className="h-11 w-11 rounded-xl overflow-hidden bg-[#1E1F22] ring-1 ring-white/10 shadow-sm shrink-0">
+                  <img
+                    src={SAHS_GROUP_AVATAR_URL}
+                    alt={SAHS_CHANNEL_NAME}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div>
                   <p className="text-xs font-medium text-[#949BA4]">

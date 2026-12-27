@@ -4,10 +4,9 @@ import {
   Settings,
   Users,
   Pin,
-  GraduationCap,
   X,
 } from 'lucide-react';
-import { SAHS_CHANNEL_NAME } from '../constants/channel';
+import { SAHS_CHANNEL_NAME, SAHS_GROUP_AVATAR_URL } from '../constants/channel';
 import { UserProfile } from '../types/chat';
 import { AvatarIcon } from './AvatarIcon';
 
@@ -48,13 +47,17 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           }}
           title={SAHS_CHANNEL_NAME}
           aria-label={`${SAHS_CHANNEL_NAME} home`}
-          className="relative group flex h-12 w-12 items-center justify-center rounded-2xl bg-[#5865F2] text-white shadow-md transition-all duration-150 hover:rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="relative group flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2B2D31] overflow-hidden ring-1 ring-white/10 shadow-md transition-all duration-150 hover:rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <span
             aria-hidden="true"
             className="absolute -left-3.5 h-8 w-1 rounded-r-full bg-white"
           />
-          <GraduationCap className="h-6 w-6" />
+          <img
+            src={SAHS_GROUP_AVATAR_URL}
+            alt={SAHS_CHANNEL_NAME}
+            className="h-full w-full object-cover"
+          />
         </button>
 
         <div className="w-8 h-[2px] rounded-full bg-white/[0.08]" />
@@ -103,8 +106,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                 onOpenDirectory();
                 onCloseMobile();
               }}
-              className="flex items-center gap-2 text-left min-w-0 group cursor-pointer focus-visible:outline-none"
+              className="flex items-center gap-2.5 text-left min-w-0 group cursor-pointer focus-visible:outline-none"
             >
+              <img
+                src={SAHS_GROUP_AVATAR_URL}
+                alt={`${SAHS_CHANNEL_NAME} group picture`}
+                className="h-7 w-7 rounded-lg object-cover shrink-0 ring-1 ring-white/10"
+              />
               <span className="font-display font-bold text-[15px] text-[#F2F3F5] truncate group-hover:text-white">
                 {SAHS_CHANNEL_NAME}
               </span>
