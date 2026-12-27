@@ -1,0 +1,8 @@
+{
+  "name": "SAHS 6-7",
+  "description": "A Discord-inspired private class group chat experience for SAHS 6-7 classmates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
